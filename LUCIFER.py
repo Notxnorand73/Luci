@@ -20,7 +20,7 @@ else:
             shackled = True
 def check_and_update(flag=False):
     try:
-        data_url = "https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/data.json"
+        data_url = "https://raw.githubusercontent.com/Notxnorand73/Luci/main/data.json"
         data_response = requests.get(data_url, timeout=5)
         data_response.raise_for_status()
         data = json.loads(data_response.text)
@@ -30,7 +30,7 @@ def check_and_update(flag=False):
         if remote_version and remote_version.lower() != version.lower():
             print(f"\nNEW VERSION AVAILABLE: {remote_version}")
             if input("UPDATE (y/n):").lower() == "y":
-                py_url = "https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/LUCIFER.py"
+                py_url = "https://raw.githubusercontent.com/Notxnorand73/Luci/main/LUCIFER.py"
                 py_response = requests.get(py_url, timeout=5)
                 py_response.raise_for_status()
                 script_path = os.path.abspath(sys.argv[0])
@@ -43,7 +43,7 @@ def check_and_update(flag=False):
                     f.writelines(lines)
                 print(f"UPDATED TO {remote_version}!")
         elif flag:
-            py_url = "https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/LUCIFER.py"
+            py_url = "https://raw.githubusercontent.com/Notxnorand73/Luci/main/LUCIFER.py"
             py_response = requests.get(py_url, timeout=5)
             py_response.raise_for_status()
             script_path = os.path.abspath(sys.argv[0])
@@ -61,7 +61,7 @@ def check_and_update(flag=False):
         print(f"FAILED: {e}")
 def download_circle_versions():
     try:
-        tree_url = "https://api.github.com/repos/Notxnorand73/LUCIFER/git/trees/main?recursive=1"
+        tree_url = "https://api.github.com/repos/Notxnorand73/Luci/git/trees/main?recursive=1"
         response = requests.get(tree_url, timeout=15)
         response.raise_for_status()
         tree = response.json().get("tree", [])
@@ -86,7 +86,7 @@ def download_circle_versions():
         for path in version_files:
             attempted += 1
             try:
-                file_url = f"https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/{path}"
+                file_url = f"https://raw.githubusercontent.com/Notxnorand73/Luci/main/{path}"
                 py_response = requests.get(file_url, timeout=10)
                 py_response.raise_for_status()
                 output_path = os.path.join(download_dir, os.path.basename(path))
@@ -308,3 +308,4 @@ print(image)'''
                 print(e)
     else:
         luci.repl()
+
