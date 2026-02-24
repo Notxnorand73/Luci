@@ -22,7 +22,7 @@ def check_and_update(flag=False):
     """Check for updates and update LUCIFER.py if a newer version is available."""
     try:
         # Fetch version info from data.json
-        data_url = "https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/data.json"
+        data_url = "https://raw.githubusercontent.com/Notxnorand73/Luci/main/data.json"
         data_response = requests.get(data_url, timeout=5)
         data_response.raise_for_status()
         data = json.loads(data_response.text)
@@ -33,7 +33,7 @@ def check_and_update(flag=False):
             print(f"\nNEW VERSION AVAILABLE: {remote_version}")
             if input("UPDATE (y/n):").lower() == "y":
                 # Fetch the latest LUCIFER.py
-                py_url = "https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/LUCIFER.py"
+                py_url = "https://raw.githubusercontent.com/Notxnorand73/Luci/main/LUCIFER.py"
                 py_response = requests.get(py_url, timeout=5)
                 py_response.raise_for_status()
                 # Write to current file
@@ -48,7 +48,7 @@ def check_and_update(flag=False):
                 print(f"UPDATED TO {remote_version}!")
         elif flag:
             # Fetch the latest LUCIFER.py
-            py_url = "https://raw.githubusercontent.com/Notxnorand73/LUCIFER/main/LUCIFER.py"
+            py_url = "https://raw.githubusercontent.com/Notxnorand73/Luci/main/LUCIFER.py"
             py_response = requests.get(py_url, timeout=5)
             py_response.raise_for_status()
             # Write to current file
